@@ -334,4 +334,1091 @@
     .dish-placeholder {
       width: 100%;
       height: 100%;
-      background: linear-gradient(145deg, #241c17, #141
+      background: linear-gradient(145deg, #241c17, #14100d);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-muted);
+      border-right: 1px solid var(--border);
+    }
+
+    .dish-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 12, 10, 0.85);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(224, 90, 43, 0.5);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .dish-info {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .dish-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .dish-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .dish-weight {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .dish-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .dish-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dish-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Интерактивный счетчик в карточке */
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:active {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .qty-btn.add-initial {
+      width: auto;
+      padding: 0 12px;
+      font-size: 13px;
+      gap: 4px;
+      color: var(--gold);
+    }
+
+    .qty-val {
+      font-size: 13px;
+      font-weight: 800;
+      min-width: 20px;
+      text-align: center;
+      color: var(--ember);
+    }
+
+    /* Плавающая плашка «Блокнот заказа» */
+    .order-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      width: calc(100% - 32px);
+      max-width: 488px;
+      background: linear-gradient(135deg, var(--ember), #b83b14);
+      color: #fff;
+      border-radius: 16px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      z-index: 900;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .order-bar.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .order-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .order-badge {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .order-bar-right {
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    /* Контакты и соцсети */
+    .contacts-section {
+      margin-top: 28px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .contact-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .contact-label {
+      color: var(--text-muted);
+    }
+
+    .contact-value {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .wifi-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-elevated);
+      border: 1px dashed rgba(217, 155, 82, 0.5);
+      color: var(--gold);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .socials-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .socials-row .btn {
+      flex: 1;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-trigger {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      opacity: 0.35;
+      cursor: pointer;
+      padding: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .admin-trigger:hover {
+      opacity: 1;
+    }
+
+    /* Всплывающее уведомление (Тост) */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #241d18;
+      border: 1px solid var(--gold);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 2000;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================
+       МОДАЛЬНЫЕ ОКНА (ШПАРГАЛКА ЗАКАЗА И АДМИНКА)
+       ========================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: block;
+    }
+
+    .admin-box {
+      max-width: 520px;
+      margin: 10px auto 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .admin-header h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .cart-total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .admin-tab {
+      flex: 1;
+      padding: 9px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: var(--ember);
+      border-color: var(--ember);
+      color: #fff;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--ember);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .admin-dish-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .admin-dish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .admin-actions-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      background: var(--bg-input);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">Скопировано</div>
+
+  <div class="container">
+    <!-- Шапка -->
+    <header>
+      <div class="status-pill">
+        <span class="status-dot" id="liveStatusDot"></span>
+        <span id="liveStatusText">Угли горят • Открыто до 23:00</span>
+      </div>
+      <br>
+      <div class="brand-mark">
+        <svg class="icon" style="width:28px;height:28px;" viewBox="0 0 24 24">
+          <path d="M12 3c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6.5-.5 1.5-1.5 2.5-2 2.5 0-2-.5-3.5-2-4.5Z"/>
+          <path d="M5 20h14"/>
+          <path d="M7 17h10"/>
+        </svg>
+      </div>
+      <h1 id="viewTitle">На углях</h1>
+      <p class="subtitle" id="viewSubtitle">Настоящий мангал, хрустящий лаваш и мясо с дымком</p>
+    </header>
+
+    <!-- Блок отзывов -->
+    <section class="reviews-box">
+      <div class="section-title">
+        <span>Было вкусно? Поддержите нас</span>
+        <span class="stars-svg" aria-label="5 звезд">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </span>
+      </div>
+      <p class="reviews-hint">Пара слов на картах помогает нам держать марку и радовать вас дальше</p>
+      <div class="reviews-grid">
+        <a id="viewYandexReview" href="https://yandex.ru/maps/" target="_blank" rel="noopener" class="btn">
+          <span class="dot-yandex"></span> Яндекс Карты
+        </a>
+        <a id="view2gisReview" href="https://2gis.ru/" target="_blank" rel="noopener" class="btn">
+          <span class="dot-2gis"></span> 2ГИС
+        </a>
+      </div>
+    </section>
+
+    <!-- Блок Меню -->
+    <section class="menu-section">
+      <div class="menu-header-row">
+        <h2>Меню с мангала</h2>
+        <span class="menu-tip">Жмите «+», чтобы собрать заказ</span>
+      </div>
+
+      <div class="categories" id="categoryTabs">
+        <button class="cat-btn active" data-category="all">Всё меню</button>
+        <button class="cat-btn" data-category="shawarma">Шаурма</button>
+        <button class="cat-btn" data-category="grill">На углях</button>
+        <button class="cat-btn" data-category="drinks">Напитки и соусы</button>
+      </div>
+
+      <div class="menu-list" id="menuList"></div>
+    </section>
+
+    <!-- Блок Контакты и Соцсети -->
+    <section class="contacts-section">
+      <div class="section-title" style="margin-bottom: 8px;">
+        <span>Заходите в гости</span>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-label">Где мы</span>
+        <span class="contact-value" id="viewAddress">ул. Примерная, д. 15</span>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-label">Ждём вас</span>
+        <span class="contact-value" id="viewHours">Ежедневно, 10:00 – 23:00</span>
+      </div>
+
+      <div class="contact-row">
+        <span class="contact-label">Бесплатный Wi-Fi</span>
+        <button class="wifi-btn" onclick="copyWifi()">
+          <span id="viewWifiText">nauglyah2026</span>
+          <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="action-links">
+        <a id="viewPhoneLink" href="tel:+79990000000" class="btn btn-accent">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Позвонить
+        </a>
+        <a id="viewRouteLink" href="https://yandex.ru/maps/" target="_blank" rel="noopener" class="btn">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Маршрут
+        </a>
+      </div>
+
+      <div class="socials-row" id="socialsRow"></div>
+    </section>
+
+    <footer>
+      <span id="viewFooter">Кафе «На углях» — Готовим как для своих</span>
+      <button class="admin-trigger" onclick="openAdminModal()" title="Управление сайтом" aria-label="Управление сайтом">
+        <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- ПЛАВАЮЩАЯ ПЛАШКА ВЫБРАННЫХ БЛЮД -->
+  <div class="order-bar" id="orderBar" onclick="openCartModal()">
+    <div class="order-bar-left">
+      <span class="order-badge" id="orderCountBadge">0</span>
+      <span>Ваш список к заказу</span>
+    </div>
+    <div class="order-bar-right" id="orderTotalPrice">0 ₽</div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: СПИСОК ЗАКАЗА ДЛЯ КАССЫ -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="admin-box">
+      <div class="admin-header">
+        <h2>Ваш выбор</h2>
+        <button class="btn" style="padding:6px 12px;" onclick="closeCartModal()">Закрыть</button>
+      </div>
+      <p class="reviews-hint" style="margin-bottom: 12px;">
+        Покажите этот список на кассе или отправьте нам в мессенджер, чтобы мы начали готовить к вашему приходу.
+      </p>
+      <div id="cartItemsList"></div>
+      <div class="cart-total-box">
+        <span>Итого ориентировочно:</span>
+        <span id="cartModalTotal" style="color: var(--gold);">0 ₽</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+        <button class="btn btn-accent" id="sendWhatsappOrderBtn" onclick="sendOrderToWhatsapp()">
+          Отправить заказ в WhatsApp
+        </button>
+        <button class="btn" onclick="copyOrderText()">
+          Скопировать список текстом
+        </button>
+        <button class="btn btn-danger" onclick="clearCart()">
+          Очистить список
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО АДМИН-ПАНЕЛИ -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="admin-box">
+      <div class="admin-header">
+        <h2>Панель директора</h2>
+        <button class="btn" style="padding:6px 12px;" onclick="closeAdminModal()">Закрыть</button>
+      </div>
+
+      <!-- Экран входа по ПИН-коду -->
+      <div id="adminLoginView">
+        <div class="form-group">
+          <label>Введите ПИН-код доступа (по умолчанию: 1234)</label>
+          <input type="password" id="adminPinInput" class="form-control" placeholder="••••" inputmode="numeric">
+        </div>
+        <button class="btn btn-accent" style="width:100%;" onclick="checkAdminPin()">Войти</button>
+      </div>
+
+      <!-- Рабочая область админки -->
+      <div id="adminPanelView" class="hidden">
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchAdminTab('menu', this)">Меню</button>
+          <button class="admin-tab" onclick="switchAdminTab('general', this)">Контакты и Wi-Fi</button>
+          <button class="admin-tab" onclick="switchAdminTab('security', this)">Доступ</button>
+        </div>
+
+        <!-- Вкладка 1: Редактор меню -->
+        <div id="tabMenu">
+          <button class="btn btn-accent" style="width:100%; margin-bottom:14px;" onclick="addNewDish()">
+            + Добавить новое блюдо
+          </button>
+          <div id="adminDishesList"></div>
+        </div>
+
+        <!-- Вкладка 2: Общие настройки -->
+        <div id="tabGeneral" class="hidden">
+          <div class="form-group">
+            <label>Название заведения</label>
+            <input type="text" id="editTitle" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Подзаголовок</label>
+            <input type="text" id="editSubtitle" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Пароль от Wi-Fi</label>
+            <input type="text" id="editWifi" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Адрес</label>
+            <input type="text" id="editAddress" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Режим работы</label>
+            <input type="text" id="editHours" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Телефон (формат: +79990000000)</label>
+            <input type="tel" id="editPhone" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Ссылка на маршрут (Яндекс / 2ГИС)</label>
+            <input type="url" id="editRouteUrl" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Прямая ссылка на отзывы Яндекс Карт</label>
+            <input type="url" id="editYandexUrl" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Прямая ссылка на отзывы 2ГИС</label>
+            <input type="url" id="edit2gisUrl" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>Telegram (оставьте пустым, чтобы скрыть кнопку)</label>
+            <input type="url" id="editTelegram" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>WhatsApp (формат: https://wa.me/79990000000)</label>
+            <input type="url" id="editWhatsapp" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>VK (оставьте пустым, чтобы скрыть кнопку)</label>
+            <input type="url" id="editVk" class="form-control">
+          </div>
+        </div>
+
+        <!-- Вкладка 3: Смена ПИН-кода -->
+        <div id="tabSecurity" class="hidden">
+          <div class="form-group">
+            <label>Новый ПИН-код для входа в админ-панель</label>
+            <input type="text" id="editPin" class="form-control" inputmode="numeric">
+          </div>
+          <button class="btn btn-danger" style="width:100%; margin-top:10px;" onclick="resetToDefault()">
+            Сбросить все настройки к исходным
+          </button>
+        </div>
+
+        <!-- Кнопки сохранения -->
+        <div class="admin-actions-bar">
+          <button class="btn btn-accent" style="width:100%;" onclick="saveAdminChanges()">
+            Сохранить изменения на сайте
+          </button>
+          <button class="btn" style="width:100%;" onclick="exportHtmlFile()">
+            Скачать готовый файл сайта (index.html)
+          </button>
+          <p class="hint-text">
+            Кнопка «Сохранить» применяет изменения в текущем браузере. Чтобы обновления увидели все гости со своих телефонов, скачайте готовый файл и обновите его на хостинге.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- БАЗОВЫЕ ДАННЫЕ САЙТА -->
+  <script id="siteDataScript">
+    const DEFAULT_SITE_DATA = {
+      pin: "1234",
+      title: "На углях",
+      subtitle: "Настоящий мангал, хрустящий лаваш и мясо с дымком",
+      wifi: "nauglyah2026",
+      address: "ул. Примерная, д. 15",
+      hours: "Ежедневно, 10:00 – 23:00",
+      phone: "+79990000000",
+      routeUrl: "https://yandex.ru/maps/",
+      yandexReviewUrl: "https://yandex.ru/maps/",
+      twogisReviewUrl: "https://2gis.ru/",
+      telegramUrl: "https://t.me/",
+      whatsappUrl: "https://wa.me/79990000000",
+      vkUrl: "https://vk.com/",
+      menu: [
+        {
+          id: "d1",
+          category: "shawarma",
+          badge: "Хит продаж",
+          title: "Шаурма Классическая на углях",
+          desc: "Сочное куриное бедро прямо с мангала, свежие томаты, хрустящие огурчики и фирменный чесночный соус",
+          price: 290,
+          weight: "380 г",
+          image: ""
+        },
+        {
+          id: "d2",
+          category: "shawarma",
+          badge: "Сытная",
+          title: "Шаурма Сырная XXL",
+          desc: "Двойная порция мяса с дымком, тянущаяся моцарелла и чеддер, овощи и густой сырный соус",
+          price: 370,
+          weight: "460 г",
+          image: ""
+        },
+        {
+          id: "d3",
+          category: "shawarma",
+          badge: "С огоньком",
+          title: "Шаурма Острая с халапеньо",
+          desc: "Курица с живого огня, маринованный перчик халапеньо, красный лук и пряный томатный соус",
+          price: 320,
+          weight: "400 г",
+          image: ""
+        },
+        {
+          id: "d4",
+          category: "grill",
+          badge: "С мангала",
+          title: "Люля-кебаб из говядины",
+          desc: "Рубленая говядина со специями на тонком лаваше с маринованным луком и зеленью",
+          price: 420,
+          weight: "250 г",
+          image: ""
+        },
+        {
+          id: "d5",
+          category: "grill",
+          badge: "",
+          title: "Шашлык из куриного филе",
+          desc: "Маринуем сами по домашнему рецепту, жарим на берёзовых углях до румяной корочки",
+          price: 390,
+          weight: "250 г",
+          image: ""
+        },
+        {
+          id: "d6",
+          category: "drinks",
+          badge: "",
+          title: "Айран домашний",
+          desc: "Охлаждённый кисломолочный напиток со свежей рубленной зеленью — идеально к мясу",
+          price: 110,
+          weight: "300 мл",
+          image: ""
+        },
+        {
+          id: "d7",
+          category: "drinks",
+          badge: "",
+          title: "Соус фирменный чесночный",
+          desc: "Делаем каждое утро на основе густой сметаны, свежего чеснока и укропа",
+          price: 50,
+          weight: "50 г",
+          image: ""
+        }
+      ]
+    };
+  </script>
+
+  <script>
+    const STORAGE_KEY = "nauglyah_site_data_v2";
+    let siteData = loadSiteData();
+    let currentCategory = "all";
+    let cart = {}; // { dishId: count }
+
+    function loadSiteData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return Object.assign({}, DEFAULT_SITE_DATA, JSON.parse(saved));
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2100);
+    }
+
+    // Живой статус работы (с 10:00 до 23:00)
+    function updateLiveStatus() {
+      const hour = new Date().getHours();
+      const dot = document.getElementById("liveStatusDot");
+      const text = document.getElementById("liveStatusText");
+      if (hour >= 10 && hour < 23) {
+        dot.classList.remove("closed");
+        text.textContent = "Угли горят • Ждём вас в гости";
+      } else {
+        dot.classList.add("closed");
+        text.textContent = "Сейчас отдыхаем • Откроемся в 10:00";
+      }
+    }
+
+    function renderPublicSite() {
+      updateLiveStatus();
+      document.title = `${siteData.title} — Меню, отзывы и контакты`; document.getElementById("viewTitle").textContent = siteData.title; document.getElementById("viewSubtitle").textContent = siteData.subtitle; document.getElementById("viewAddress").textContent = siteData.address; document.getElementById("viewHours").textContent = siteData.hours; document.getElementById("viewWifiText").textContent = siteData.wifi; document.getElementById("viewPhoneLink").href = `tel:${siteData.phone}`;
+      document.getElementById("viewRouteLink").href = siteData.routeUrl;
+      document.getElementById("viewYandexReview").href = siteData.yandexReviewUrl;
+      document.getElementById("view2gisReview").href = siteData.twogisReviewUrl;
+      document.getElementById("viewFooter").textContent = `Кафе «${siteData.title}» — Готовим как для своих`;  // Соцсети const socialsRow = document.getElementById("socialsRow"); socialsRow.innerHTML = ""; const socials = [ { name: "Telegram", url: siteData.telegramUrl }, { name: "WhatsApp", url: siteData.whatsappUrl }, { name: "VK", url: siteData.vkUrl } ]; socials.forEach(s => { if (s.url && s.url.trim() !== "") { const a = document.createElement("a"); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.className = "btn"; a.textContent = s.name; socialsRow.appendChild(a); } }); socialsRow.style.display = socialsRow.children.length ? "flex" : "none";  renderMenu(currentCategory); updateOrderBar(); }  function parsePrice(val) { if (typeof val === "number") return val; const num = parseInt(String(val).replace(/[^\d]/g, ""), 10); return isNaN(num) ? 0 : num; }  function renderMenu(filter = "all") { currentCategory = filter; const menuListEl = document.getElementById("menuList"); menuListEl.innerHTML = "";  const filtered = filter === "all" ? siteData.menu : siteData.menu.filter(item => item.category === filter);  filtered.forEach((item, idx) => { const dishId = item.id \vert{}\vert{} `dish_${idx}`;
+        item.id = dishId;
+        const count = cart[dishId] || 0;
+        const numericPrice = parsePrice(item.price);
+
+        const card = document.createElement("div");
+        card.className = `dish-card ${count > 0 ? "in-cart" : ""}`; card.style.animationDelay = `${idx * 0.04}s`;
+
+        const badgeHtml = item.badge
+          ? `<span class="dish-badge">${escapeHtml(item.badge)}</span>`
+          : "";
+
+        const mediaHtml = item.image
+          ? `<img src="${item.image}" alt="${escapeHtml(item.title)}" class="dish-img" loading="lazy">`
+          : `<div class="dish-placeholder">
+               <svg class="icon" style="width:26px;height:26px;opacity:0.45;" viewBox="0 0 24 24">
+                 <path d="M12 3c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6.5-.5 1.5-1.5 2.5-2 2.5 0-2-.5-3.5-2-4.5Z"/>
+                 <path d="M5 20h14"/>
+               </svg>
+             </div>`;
+
+        const controlHtml = count === 0
+          ? `<div class="qty-control">
+               <button class="qty-btn add-initial" onclick="changeQty('${dishId}', 1)">+ В список</button>
+             </div>`
+          : `<div class="qty-control">
+               <button class="qty-btn" onclick="changeQty('${dishId}', -1)">−</button>
+               <span class="qty-val">${count}</span>
+               <button class="qty-btn" onclick="changeQty('${dishId}', 1)">+</button>
+             </div>`;
+
+        card.innerHTML = `
+          <div class="dish-media-wrap">
+            ${badgeHtml}${mediaHtml}
+          </div>
+          <div class="dish-info">
+            <div>
+              <div class="dish-top-meta">
+                <div class="dish-title">${escapeHtml(item.title)}</div>${item.weight ? `<span class="dish-weight">${escapeHtml(item.weight)}</span>` : ""}
+              </div>
+              <div class="dish-desc">${escapeHtml(item.desc)}</div>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">${numericPrice} ₽</span>${controlHtml}
+            </div>
+          </div>
+        `;
+        menuListEl.appendChild(card);
+      });
+    }
+
+    function changeQty(dishId, delta) {
+      const next = (cart[dishId] || 0) + delta;
+      if (next <= 0) {
+        delete cart[dishId];
+      } else {
+        cart[dishId] = next;
+        if (delta > 0 && next === 1) {
+          showToast("Добавлено в ваш список");
+        }
+      }
+      renderMenu(currentCategory);
+      updateOrderBar();
+      if (document.getElementById("cartModal").classList.contains("open")) {
+        renderCartModal();
+      }
+    }
+
+    function updateOrderBar() {
+      let totalCount = 0;
+      let totalSum = 0;
+
+      siteData.menu.forEach(item => {
+        const qty = cart[item.id] || 0;
+        if (qty > 0) {
+          totalCount += qty;
+          totalSum += qty * parsePrice(item.price);
+        }
+      });
+
+      const bar = document.getElementById("orderBar");
+      document.getElementById("orderCountBadge").textContent = totalCount;
+      document.getElementById("orderTotalPrice").textContent = `${totalSum} ₽`;
+
+      if (totalCount > 0) {
+        bar.classList.add("visible");
+      } else {
+        bar.classList.remove("visible");
+      }
+    }
+
+    function openCartModal() {
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    function closeCartModal() {
+      document.getElementById("cartModal").classList.remove("open");
+    }
+
+    function renderCartModal() {
+      const list = document.getElementById("cartItemsList");
+      list.innerHTML = "";
+      let totalSum = 0;
+
+      siteData.menu.forEach(item => {
+        const qty = cart[item.id] || 0;
+        if (qty > 0) {
+          const itemTotal = qty * parsePrice(item.price);
+          totalSum += itemTotal;
+          const row = document.createElement("div");
+          row.className = "cart-item-row";
+          row.innerHTML = `
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:14px;">${escapeHtml(item.title)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${parsePrice(item.price)} ₽ × ${qty} шт.</div>
+            </div>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+              <span class="qty-val">${qty}</span>
+              <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+            </div>
+          `;
+          list.appendChild(row);
+        }
+      });
+
+      if (totalSum === 0) {
+        closeCartModal();
+        return;
+      }
+
+      document.getElementById("cartModalTotal").textContent = `${totalSum} ₽`; const waBtn = document.getElementById("sendWhatsappOrderBtn"); waBtn.style.display = siteData.whatsappUrl ? "inline-flex" : "none"; }  function buildOrderSummaryText() { let lines = [`Здравствуйте! Хочу заказать в «${siteData.title}»:`];
+      let total = 0;
+      siteData.menu.forEach(item => {
+        const qty = cart[item.id] || 0;
+        if (qty > 0) {
+          const sum = qty * parsePrice(item.price);
+          total += sum;
+          lines.push(`• ${item.title} —${qty} шт. (${sum} ₽)`); } }); lines.push(`\nИтого: ${total} ₽`);
+      return lines.join("\n");
+    }
+
+    function sendOrderToWhatsapp() {
+      const text = encodeURIComponent(buildOrderSummaryText());
+      const base = siteData.whatsappUrl.replace(/\/$/, "");
+      const sep = base.includes("?") ? "&" : "?";
+      window.open(`${base}${sep}text=${text}`, "_blank"); }  function copyOrderText() { navigator.clipboard.writeText(buildOrderSummaryText()).then(() => { showToast("Список заказа скопирован"); }); }  function clearCart() { cart = {}; renderMenu(currentCategory); updateOrderBar(); closeCartModal(); showToast("Список очищен"); }  document.querySelectorAll(".cat-btn").forEach(btn => { btn.addEventListener("click", () => { document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderMenu(btn.dataset.category); }); });  function copyWifi() { navigator.clipboard.writeText(siteData.wifi).then(() => { showToast(`Пароль «${siteData.wifi}» скопирован`);
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =========================================
+       ЛОГИКА АДМИН-ПАНЕЛИ
+       ========================================= */
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.add("open");
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminLoginView").classList.remove("hidden");
+      document.getElementById("adminPanelView").classList.add("hidden");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+      if (window.location.hash === "#admin") {
+        history.replaceState(null, "", window.location.pathname);
+      }
+    }
+
+    function checkAdminPin() {
+      const entered = document.getElementById("adminPinInput").value.trim();
+      if (entered === siteData.pin) {
+        document.getElementById("adminLoginView").classList.add("hidden");
+        document.getElementById("adminPanelView").classList.remove("hidden");
+        populateAdminForm();
+      } else {
+        showToast("Неверный ПИН-код");
+      }
+    }
+
+    function switchAdminTab(tabName, btnEl) {
+      document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+      btnEl.classList.add("active");
+
+      document.getElementById("tabMenu").classList.add("hidden");
+      document.getElementById("tabGeneral").classList.add("hidden");
+      document.getElementById("tabSecurity").classList.add("hidden");
+
+      if (tabName === "menu") document.getElementById("tabMenu").classList.remove("hidden");
+      if (tabName === "general") document.getElementById("tabGeneral").classList.remove("hidden");
+      if (tabName === "security") document.getElementById("tabSecurity").classList.remove("hidden");
+    }
+
+    function populateAdminForm() {
+      document.getElementById("editTitle").value = siteData.title;
+      document.getElementById("editSubtitle").value = siteData.subtitle;
+      document.getElementById("editWifi").value = siteData.wifi;
+      document.getElementById("editAddress").value = siteData.address;
+      document.getElementById("editHours").value = siteData.hours;
+      document.getElementById("editPhone").value = siteData.phone;
+      document.getElementById("editRouteUrl").value = siteData.routeUrl;
+      document.getElementById("editYandexUrl").value = siteData.yandexReviewUrl;
+      document.getElementById("edit2gisUrl").value = siteData.twogisReviewUrl;
+      document.getElementById("editTelegram").value = siteData.telegramUrl;
+      document.getElementById("editWhatsapp").value = siteData.whatsappUrl;
+      document.getElementById("editVk").value = siteData.vkUrl;
+      document.getElementById("editPin").value = siteData.pin;
+
+      renderAdminDishes();
+    }
+
+    function renderAdminDishes() {
+      const container = document.getElementById("adminDishesList");
+      container.innerHTML = "";
+
+      siteData.menu.forEach((dish, index) => {
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "admin-dish-item";
+        itemDiv.innerHTML = `
+          <div class="admin-dish-top">
+            <span>Позиция #${index + 1}</span>
+            <button type="button" class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="deleteDish(${index})">Удалить</button>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Название блюда</label>
+              <input type="text" class="form-control" value="${escapeHtml(dish.title)}" onchange="updateDishField(${index}, 'title', this.value)">
+            </div>
+            <div class="form-group">
+              <label>Метка (Хит, Острое...)</label>
+              <input type="text" class="form-control" placeholder="Необязательно" value="${escapeHtml(dish.badge \vert{}\vert{} '')}" onchange="updateDishField(${index}, 'badge', this.value)">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>Категория</label>
+              <select class="form-control" onchange="updateDishField(${index}, 'category', this.value)">
+                <option value="shawarma" ${dish.category === 'shawarma' ? 'selected'
