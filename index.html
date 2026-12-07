@@ -4,19 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>На углях — Меню, отзывы и контакты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #110f0d;
-      --bg-card: #1a1613;
-      --bg-elevated: #241e1a;
-      --bg-input: #14110f;
-      --accent: #b87333;
-      --accent-hover: #9e6027;
-      --danger: #a83232;
-      --text-main: #ffffff;
-      --text-muted: #9e9389;
-      --border: #2c2520;
-      --radius: 14px;
+      --bg-main: #0f0c0a;
+      --bg-card: #181411;
+      --bg-elevated: #221c17;
+      --bg-input: #120f0d;
+      --ember: #e05a2b;
+      --ember-glow: rgba(224, 90, 43, 0.22);
+      --gold: #d99b52;
+      --danger: #b83b3b;
+      --success: #38a169;
+      --text-main: #f7f3ef;
+      --text-muted: #9c8f84;
+      --border: #2b231d;
+      --radius: 16px;
     }
 
     * {
@@ -27,11 +32,15 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(circle at 50% -10%, rgba(224, 90, 43, 0.16), transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(217, 155, 82, 0.05), transparent 40%);
       color: var(--text-main);
       line-height: 1.5;
-      padding-bottom: 48px;
+      padding-bottom: 96px;
+      overflow-x: hidden;
     }
 
     .container {
@@ -45,68 +54,122 @@
       height: 18px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.8;
+      stroke-width: 1.9;
       stroke-linecap: round;
       stroke-linejoin: round;
       flex-shrink: 0;
     }
 
-    /* Шапка заведения */
+    /* Шапка с эффектом живого огня */
     header {
       text-align: center;
-      padding: 36px 0 24px;
-      border-bottom: 1px solid var(--border);
+      padding: 34px 0 24px;
+      position: relative;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(24, 20, 17, 0.85);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ember);
+      box-shadow: 0 0 8px var(--ember);
+      animation: pulseFire 2s infinite ease-in-out;
+    }
+
+    .status-dot.closed {
+      background: #6b625b;
+      box-shadow: none;
+      animation: none;
+    }
+
+    @keyframes pulseFire {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.65; }
     }
 
     .brand-mark {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background-color: var(--bg-card);
-      border: 1px solid var(--accent);
-      color: var(--accent);
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      transform: rotate(-4deg);
+      background: linear-gradient(145deg, #241b15, #14100d);
+      border: 1px solid rgba(224, 90, 43, 0.45);
+      box-shadow: 0 10px 28px var(--ember-glow);
+      color: var(--ember);
       margin-bottom: 14px;
     }
 
     h1 {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 1px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      line-height: 1.1;
+      margin-bottom: 6px;
     }
 
     .subtitle {
       color: var(--text-muted);
       font-size: 14px;
+      max-width: 320px;
+      margin: 0 auto;
     }
 
-    /* Блок отзывов */
+    /* Блок отзывов — более душевный */
     .reviews-box {
-      margin-top: 20px;
-      background-color: var(--bg-card);
+      margin-top: 12px;
+      background: linear-gradient(160deg, #1d1713 0%, #15110e 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reviews-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 20px; right: 20px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(224, 90, 43, 0.5), transparent);
     }
 
     .section-title {
       font-size: 15px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      letter-spacing: 0.2px;
+    }
+
+    .reviews-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
     .stars-svg {
       display: inline-flex;
       gap: 2px;
-      color: var(--accent);
+      color: var(--gold);
     }
 
     .stars-svg svg {
@@ -128,35 +191,32 @@
       justify-content: center;
       gap: 8px;
       padding: 12px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       color: var(--text-main);
       background-color: var(--bg-elevated);
       border: 1px solid var(--border);
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .btn:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     .btn-accent {
-      background-color: var(--accent);
-      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--ember), #c7471c);
+      border-color: transparent;
       color: #ffffff;
-    }
-
-    .btn-accent:active {
-      background-color: var(--accent-hover);
+      box-shadow: 0 6px 18px rgba(224, 90, 43, 0.28);
     }
 
     .btn-danger {
       background-color: transparent;
       border-color: var(--danger);
-      color: #e06c6c;
+      color: #e87474;
     }
 
     .dot-yandex {
@@ -178,12 +238,31 @@
       margin-top: 28px;
     }
 
+    .menu-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .menu-header-row h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .menu-tip {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
     .categories {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       scrollbar-width: none;
     }
 
@@ -193,13 +272,13 @@
 
     .cat-btn {
       white-space: nowrap;
-      padding: 8px 16px;
-      border-radius: 20px;
+      padding: 9px 16px;
+      border-radius: 12px;
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-muted);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -208,6 +287,7 @@
       background-color: var(--text-main);
       color: var(--bg-main);
       border-color: var(--text-main);
+      transform: translateY(-1px);
     }
 
     .menu-list {
@@ -222,959 +302,36 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      min-height: 112px;
+      min-height: 122px;
+      transition: border-color 0.2s, transform 0.2s;
+      animation: fadeUp 0.25s ease backwards;
+    }
+
+    .dish-card.in-cart {
+      border-color: rgba(224, 90, 43, 0.65);
+      background-color: #1c1612;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dish-media-wrap {
+      position: relative;
+      width: 116px;
+      min-width: 116px;
     }
 
     .dish-img {
-      width: 112px;
-      min-width: 112px;
-      height: 112px;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       background-color: #221c18;
       display: block;
     }
 
     .dish-placeholder {
-      width: 112px;
-      min-width: 112px;
-      height: 112px;
-      background: linear-gradient(135deg, #241d18, #171310);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      border-right: 1px solid var(--border);
-    }
-
-    .dish-info {
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-    }
-
-    .dish-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .dish-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.35;
-      margin-bottom: 8px;
-    }
-
-    .dish-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .dish-price {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .dish-weight {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* Контакты и соцсети */
-    .contacts-section {
-      margin-top: 28px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 16px;
-    }
-
-    .contact-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 14px;
-      gap: 12px;
-    }
-
-    .contact-row:last-of-type {
-      border-bottom: none;
-    }
-
-    .contact-label {
-      color: var(--text-muted);
-    }
-
-    .contact-value {
-      font-weight: 600;
-      text-align: right;
-    }
-
-    .wifi-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--accent);
-      color: var(--text-main);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .action-links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .socials-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .socials-row .btn {
-      flex: 1;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 32px;
-      font-size: 12px;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .admin-trigger {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      opacity: 0.4;
-      cursor: pointer;
-      padding: 6px;
-      transition: opacity 0.2s;
-    }
-
-    .admin-trigger:hover {
-      opacity: 1;
-    }
-
-    /* =========================================
-       АДМИН-ПАНЕЛЬ (МОДАЛЬНОЕ ОКНО)
-       ========================================= */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      z-index: 1000;
-      display: none;
-      overflow-y: auto;
-      padding: 16px;
-    }
-
-    .modal-overlay.open {
-      display: block;
-    }
-
-    .admin-box {
-      max-width: 520px;
-      margin: 0 auto 40px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 16px;
-    }
-
-    .admin-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    .admin-header h2 {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .admin-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .admin-tab {
-      flex: 1;
-      padding: 9px;
-      border-radius: 8px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .admin-tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-
-    .form-control {
       width: 100%;
-      padding: 10px 12px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text-main);
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .admin-dish-item {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .admin-dish-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .admin-actions-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .hint-text {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.4;
-      background: var(--bg-input);
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="container">
-    <!-- Шапка -->
-    <header>
-      <div class="brand-mark">
-        <svg class="icon" viewBox="0 0 24 24">
-          <path d="M12 3c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6.5-.5 1.5-1.5 2.5-2 2.5 0-2-.5-3.5-2-4.5Z"/>
-          <path d="M5 20h14"/>
-          <path d="M7 17h10"/>
-        </svg>
-      </div>
-      <h1 id="viewTitle">На углях</h1>
-      <p class="subtitle" id="viewSubtitle">Сочная шаурма и мясо на живом огне</p>
-    </header>
-
-    <!-- Блок отзывов -->
-    <section class="reviews-box">
-      <div class="section-title">
-        <span>Понравилось у нас? Оставьте отзыв</span>
-        <span class="stars-svg" aria-label="5 звезд">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </span>
-      </div>
-      <div class="reviews-grid">
-        <a id="viewYandexReview" href="https://yandex.ru/maps/" target="_blank" rel="noopener" class="btn">
-          <span class="dot-yandex"></span> Яндекс Карты
-        </a>
-        <a id="view2gisReview" href="https://2gis.ru/" target="_blank" rel="noopener" class="btn">
-          <span class="dot-2gis"></span> 2ГИС
-        </a>
-      </div>
-    </section>
-
-    <!-- Блок Меню -->
-    <section class="menu-section">
-      <div class="section-title">
-        <span>Меню</span>
-      </div>
-
-      <div class="categories" id="categoryTabs">
-        <button class="cat-btn active" data-category="all">Все блюда</button>
-        <button class="cat-btn" data-category="shawarma">Шаурма</button>
-        <button class="cat-btn" data-category="grill">На углях</button>
-        <button class="cat-btn" data-category="drinks">Напитки и соусы</button>
-      </div>
-
-      <div class="menu-list" id="menuList"></div>
-    </section>
-
-    <!-- Блок Контакты и Соцсети -->
-    <section class="contacts-section">
-      <div class="section-title">
-        <span>Контакты и информация</span>
-      </div>
-
-      <div class="contact-row">
-        <span class="contact-label">Адрес</span>
-        <span class="contact-value" id="viewAddress">ул. Примерная, д. 15</span>
-      </div>
-
-      <div class="contact-row">
-        <span class="contact-label">Режим работы</span>
-        <span class="contact-value" id="viewHours">Ежедневно, 10:00 – 23:00</span>
-      </div>
-
-      <div class="contact-row">
-        <span class="contact-label">Wi-Fi для гостей</span>
-        <button class="wifi-btn" id="wifiBtn" onclick="copyWifi()">
-          <span id="viewWifiText">nauglyah2026</span>
-          <svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="action-links">
-        <a id="viewPhoneLink" href="tel:+79990000000" class="btn btn-accent">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          Позвонить
-        </a>
-        <a id="viewRouteLink" href="https://yandex.ru/maps/" target="_blank" rel="noopener" class="btn">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Маршрут
-        </a>
-      </div>
-
-      <div class="socials-row" id="socialsRow"></div>
-    </section>
-
-    <footer>
-      <span id="viewFooter">Кафе «На углях» — Спасибо, что выбираете нас</span>
-      <button class="admin-trigger" onclick="openAdminModal()" title="Управление сайтом" aria-label="Управление сайтом">
-        <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
-      </button>
-    </footer>
-  </div>
-
-  <!-- МОДАЛЬНОЕ ОКНО АДМИН-ПАНЕЛИ -->
-  <div class="modal-overlay" id="adminModal">
-    <div class="admin-box">
-      <div class="admin-header">
-        <h2>Панель директора</h2>
-        <button class="btn" style="padding:6px 12px;" onclick="closeAdminModal()">Закрыть</button>
-      </div>
-
-      <!-- Экран входа по ПИН-коду -->
-      <div id="adminLoginView">
-        <div class="form-group">
-          <label>Введите ПИН-код доступа (по умолчанию: 1234)</label>
-          <input type="password" id="adminPinInput" class="form-control" placeholder="••••" inputmode="numeric">
-        </div>
-        <button class="btn btn-accent" style="width:100%;" onclick="checkAdminPin()">Войти</button>
-      </div>
-
-      <!-- Рабочая область админки -->
-      <div id="adminPanelView" class="hidden">
-        <div class="admin-tabs">
-          <button class="admin-tab active" onclick="switchAdminTab('menu', this)">Меню</button>
-          <button class="admin-tab" onclick="switchAdminTab('general', this)">Контакты и Wi-Fi</button>
-          <button class="admin-tab" onclick="switchAdminTab('security', this)">Доступ</button>
-        </div>
-
-        <!-- Вкладка 1: Редактор меню -->
-        <div id="tabMenu">
-          <button class="btn btn-accent" style="width:100%; margin-bottom:14px;" onclick="addNewDish()">
-            + Добавить новое блюдо
-          </button>
-          <div id="adminDishesList"></div>
-        </div>
-
-        <!-- Вкладка 2: Общие настройки, отзывы, контакты, Wi-Fi -->
-        <div id="tabGeneral" class="hidden">
-          <div class="form-group">
-            <label>Название заведения</label>
-            <input type="text" id="editTitle" class="form-control">
-          </div>
-          <div class="form-group">
-            <label>Подзаголовок</label>
-            <input type="text" id="editSubtitle" class="form-control">
-          </div>
-          <div class="form-group">
-            <label>Пароль от Wi-Fi</label>
-            <input type="text" id="editWifi" class="form-control">
-          </div>
-          <div class="form-group">
-            <label>Адрес</label>
-            <input type="text" id="editAddress" class="form-control">
-          </div>
-          <div class="form-group">
-            <label>Режим работы</label>
-            <input type="text" id="editHours" class="form-control">
-          </div>
-          <div class="form-group">
-            <label>Телефон (формат: +79990000000)</label>
-            <input type="tel" id="editPhone" class="form-control">
-          </div>
-          <div class="form-group">
-            <label>Ссылка на маршрут (Яндекс / 2ГИС)</label>
-            <input type="url" id="editRouteUrl" class="form-control">
-          </div>
-          <div class="form-group">
-            <label>Прямая ссылка на отзывы Яндекс Карт</label>
-            <input type="url" id="editYandexUrl" class="form-control">
-          </div>
-          <div class="form-group">
-            <label>Прямая ссылка на отзывы 2ГИС</label>
-            <input type="url" id="edit2gisUrl" class="form-control">
-          </div>
-          <div class="form-group">
-            <label>Telegram (оставьте пустым, чтобы скрыть кнопку)</label>
-            <input type="url" id="editTelegram" class="form-control">
-          </div>
-          <div class="form-group">
-            <label>WhatsApp (оставьте пустым, чтобы скрыть кнопку)</label>
-            <input type="url" id="editWhatsapp" class="form-control">
-          </div>
-          <div class="form-group">
-            <label>VK (оставьте пустым, чтобы скрыть кнопку)</label>
-            <input type="url" id="editVk" class="form-control">
-          </div>
-        </div>
-
-        <!-- Вкладка 3: Смена ПИН-кода -->
-        <div id="tabSecurity" class="hidden">
-          <div class="form-group">
-            <label>Новый ПИН-код для входа в админ-панель</label>
-            <input type="text" id="editPin" class="form-control" inputmode="numeric">
-          </div>
-          <button class="btn btn-danger" style="width:100%; margin-top:10px;" onclick="resetToDefault()">
-            Сбросить все настройки к исходным
-          </button>
-        </div>
-
-        <!-- Кнопки сохранения -->
-        <div class="admin-actions-bar">
-          <button class="btn btn-accent" style="width:100%;" onclick="saveAdminChanges()">
-            Сохранить изменения на сайте
-          </button>
-          <button class="btn" style="width:100%;" onclick="exportHtmlFile()">
-            Скачать готовый файл сайта (index.html)
-          </button>
-          <p class="hint-text">
-            Кнопка «Сохранить» применяет изменения мгновенно в текущем браузере. Чтобы обновления увидели все гости со своих телефонов, нажмите «Скачать готовый файл сайта» и обновите файл на хостинге.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- БАЗОВЫЕ ДАННЫЕ САЙТА -->
-  <script id="siteDataScript">
-    const DEFAULT_SITE_DATA = {
-      pin: "1234",
-      title: "На углях",
-      subtitle: "Сочная шаурма и мясо на живом огне",
-      wifi: "nauglyah2026",
-      address: "ул. Примерная, д. 15",
-      hours: "Ежедневно, 10:00 – 23:00",
-      phone: "+79990000000",
-      routeUrl: "https://yandex.ru/maps/",
-      yandexReviewUrl: "https://yandex.ru/maps/",
-      twogisReviewUrl: "https://2gis.ru/",
-      telegramUrl: "https://t.me/",
-      whatsappUrl: "https://wa.me/79990000000",
-      vkUrl: "https://vk.com/",
-      menu: [
-        {
-          category: "shawarma",
-          title: "Шаурма Классическая на углях",
-          desc: "Куриное бедро с мангала, свежие томаты, огурцы, пекинская капуста, фирменный чесночный соус, лаваш",
-          price: "290 ₽",
-          weight: "380 г",
-          image: ""
-        },
-        {
-          category: "shawarma",
-          title: "Шаурма Сырная XXL",
-          desc: "Двойная порция мяса на углях, тянущийся сыр моцарелла и чеддер, овощи, сырный соус",
-          price: "370 ₽",
-          weight: "460 г",
-          image: ""
-        },
-        {
-          category: "shawarma",
-          title: "Шаурма Острая с халапеньо",
-          desc: "Сочная курица с огня, маринованный перец халапеньо, красный лук, овощи, острый томатный соус",
-          price: "320 ₽",
-          weight: "400 г",
-          image: ""
-        },
-        {
-          category: "grill",
-          title: "Люля-кебаб из говядины",
-          desc: "Подается на тонком лаваше с маринованным луком, зеленью и фирменным соусом",
-          price: "420 ₽",
-          weight: "250 г",
-          image: ""
-        },
-        {
-          category: "grill",
-          title: "Шашлык из куриного филе",
-          desc: "Маринованный по фирменному рецепту, обжаренный на березовых углях",
-          price: "390 ₽",
-          weight: "250 г",
-          image: ""
-        },
-        {
-          category: "drinks",
-          title: "Айран домашний",
-          desc: "Охлажденный кисломолочный напиток со свежей зеленью",
-          price: "110 ₽",
-          weight: "300 мл",
-          image: ""
-        },
-        {
-          category: "drinks",
-          title: "Соус фирменный чесночный",
-          desc: "На основе сметаны, свежего чеснока и укропа",
-          price: "50 ₽",
-          weight: "50 г",
-          image: ""
-        }
-      ]
-    };
-  </script>
-
-  <script>
-    const STORAGE_KEY = "nauglyah_site_data_v1";
-    let siteData = loadSiteData();
-    let currentCategory = "all";
-
-    function loadSiteData() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          return Object.assign({}, DEFAULT_SITE_DATA, JSON.parse(saved));
-        }
-      } catch (e) {
-        console.error(e);
-      }
-      return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
-    }
-
-    // Отрисовка всей публичной страницы
-    function renderPublicSite() {
-      document.title = `${siteData.title} — Меню, отзывы и контакты`;
-      document.getElementById("viewTitle").textContent = siteData.title;
-      document.getElementById("viewSubtitle").textContent = siteData.subtitle;
-      document.getElementById("viewAddress").textContent = siteData.address;
-      document.getElementById("viewHours").textContent = siteData.hours;
-      document.getElementById("viewWifiText").textContent = siteData.wifi;
-      document.getElementById("viewPhoneLink").href = `tel:${siteData.phone}`;
-      document.getElementById("viewRouteLink").href = siteData.routeUrl;
-      document.getElementById("viewYandexReview").href = siteData.yandexReviewUrl;
-      document.getElementById("view2gisReview").href = siteData.twogisReviewUrl;
-      document.getElementById("viewFooter").textContent = `Кафе «${siteData.title}» — Спасибо, что выбираете нас`;
-
-      // Соцсети
-      const socialsRow = document.getElementById("socialsRow");
-      socialsRow.innerHTML = "";
-      const socials = [
-        { name: "Telegram", url: siteData.telegramUrl },
-        { name: "WhatsApp", url: siteData.whatsappUrl },
-        { name: "VK", url: siteData.vkUrl }
-      ];
-      socials.forEach(s => {
-        if (s.url && s.url.trim() !== "") {
-          const a = document.createElement("a");
-          a.href = s.url;
-          a.target = "_blank";
-          a.rel = "noopener";
-          a.className = "btn";
-          a.textContent = s.name;
-          socialsRow.appendChild(a);
-        }
-      });
-      socialsRow.style.display = socialsRow.children.length ? "flex" : "none";
-
-      renderMenu(currentCategory);
-    }
-
-    // Отрисовка меню
-    function renderMenu(filter = "all") {
-      currentCategory = filter;
-      const menuListEl = document.getElementById("menuList");
-      menuListEl.innerHTML = "";
-
-      const filtered = filter === "all"
-        ? siteData.menu
-        : siteData.menu.filter(item => item.category === filter);
-
-      filtered.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "dish-card";
-
-        const mediaHtml = item.image
-          ? `<img src="${item.image}" alt="${escapeHtml(item.title)}" class="dish-img" loading="lazy">`
-          : `<div class="dish-placeholder">
-               <svg class="icon" style="width:28px;height:28px;opacity:0.5;" viewBox="0 0 24 24">
-                 <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
-               </svg>
-             </div>`;
-
-        card.innerHTML = `
-          ${mediaHtml}
-          <div class="dish-info">
-            <div>
-              <div class="dish-title">${escapeHtml(item.title)}</div>
-              <div class="dish-desc">${escapeHtml(item.desc)}</div>
-            </div>
-            <div class="dish-footer">
-              <span class="dish-price">${escapeHtml(item.price)}</span>
-              <span class="dish-weight">${escapeHtml(item.weight)}</span>
-            </div>
-          </div>
-        `;
-        menuListEl.appendChild(card);
-      });
-    }
-
-    document.querySelectorAll(".cat-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderMenu(btn.dataset.category);
-      });
-    });
-
-    function copyWifi() {
-      navigator.clipboard.writeText(siteData.wifi).then(() => {
-        const textEl = document.getElementById("viewWifiText");
-        textEl.textContent = "Скопировано";
-        setTimeout(() => {
-          textEl.textContent = siteData.wifi;
-        }, 1800);
-      });
-    }
-
-    function escapeHtml(str) {
-      if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    /* =========================================
-       ЛОГИКА АДМИН-ПАНЕЛИ
-       ========================================= */
-    function openAdminModal() {
-      document.getElementById("adminModal").classList.add("open");
-      document.getElementById("adminPinInput").value = "";
-      document.getElementById("adminLoginView").classList.remove("hidden");
-      document.getElementById("adminPanelView").classList.add("hidden");
-    }
-
-    function closeAdminModal() {
-      document.getElementById("adminModal").classList.remove("open");
-      if (window.location.hash === "#admin") {
-        history.replaceState(null, "", window.location.pathname);
-      }
-    }
-
-    function checkAdminPin() {
-      const entered = document.getElementById("adminPinInput").value.trim();
-      if (entered === siteData.pin) {
-        document.getElementById("adminLoginView").classList.add("hidden");
-        document.getElementById("adminPanelView").classList.remove("hidden");
-        populateAdminForm();
-      } else {
-        alert("Неверный ПИН-код");
-      }
-    }
-
-    function switchAdminTab(tabName, btnEl) {
-      document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
-      btnEl.classList.add("active");
-
-      document.getElementById("tabMenu").classList.add("hidden");
-      document.getElementById("tabGeneral").classList.add("hidden");
-      document.getElementById("tabSecurity").classList.add("hidden");
-
-      if (tabName === "menu") document.getElementById("tabMenu").classList.remove("hidden");
-      if (tabName === "general") document.getElementById("tabGeneral").classList.remove("hidden");
-      if (tabName === "security") document.getElementById("tabSecurity").classList.remove("hidden");
-    }
-
-    function populateAdminForm() {
-      document.getElementById("editTitle").value = siteData.title;
-      document.getElementById("editSubtitle").value = siteData.subtitle;
-      document.getElementById("editWifi").value = siteData.wifi;
-      document.getElementById("editAddress").value = siteData.address;
-      document.getElementById("editHours").value = siteData.hours;
-      document.getElementById("editPhone").value = siteData.phone;
-      document.getElementById("editRouteUrl").value = siteData.routeUrl;
-      document.getElementById("editYandexUrl").value = siteData.yandexReviewUrl;
-      document.getElementById("edit2gisUrl").value = siteData.twogisReviewUrl;
-      document.getElementById("editTelegram").value = siteData.telegramUrl;
-      document.getElementById("editWhatsapp").value = siteData.whatsappUrl;
-      document.getElementById("editVk").value = siteData.vkUrl;
-      document.getElementById("editPin").value = siteData.pin;
-
-      renderAdminDishes();
-    }
-
-    function renderAdminDishes() {
-      const container = document.getElementById("adminDishesList");
-      container.innerHTML = "";
-
-      siteData.menu.forEach((dish, index) => {
-        const itemDiv = document.createElement("div");
-        itemDiv.className = "admin-dish-item";
-        itemDiv.innerHTML = `
-          <div class="admin-dish-top">
-            <span>Позиция #${index + 1}</span>
-            <button type="button" class="btn btn-danger" style="padding:4px 10px; font-size:12px;" onclick="deleteDish(${index})">Удалить</button>
-          </div>
-          <div class="form-group">
-            <label>Название блюда</label>
-            <input type="text" class="form-control" value="${escapeHtml(dish.title)}" onchange="updateDishField(${index}, 'title', this.value)">
-          </div>
-          <div class="form-row-2">
-            <div class="form-group">
-              <label>Категория</label>
-              <select class="form-control" onchange="updateDishField(${index}, 'category', this.value)">
-                <option value="shawarma" ${dish.category === 'shawarma' ? 'selected' : ''}>Шаурма</option>
-                <option value="grill" ${dish.category === 'grill' ? 'selected' : ''}>На углях</option>
-                <option value="drinks" ${dish.category === 'drinks' ? 'selected' : ''}>Напитки и соусы</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Цена</label>
-              <input type="text" class="form-control" value="${escapeHtml(dish.price)}" onchange="updateDishField(${index}, 'price', this.value)">
-            </div>
-          </div>
-          <div class="form-row-2">
-            <div class="form-group">
-              <label>Вес / объем</label>
-              <input type="text" class="form-control" value="${escapeHtml(dish.weight)}" onchange="updateDishField(${index}, 'weight', this.value)">
-            </div>
-            <div class="form-group">
-              <label>Фото (файл или URL)</label>
-              <input type="file" accept="image/*" class="form-control" style="padding:7px;" onchange="handleImageUpload(event, ${index})">
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Или прямая ссылка на фото</label>
-            <input type="text" class="form-control" placeholder="images/dish.jpg или https://..." value="${dish.image && dish.image.startsWith('data:') ? '[Загружено с устройства]' : escapeHtml(dish.image)}" onchange="updateDishField(${index}, 'image', this.value)">
-          </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label>Состав / описание</label>
-            <textarea rows="2" class="form-control" onchange="updateDishField(${index}, 'desc', this.value)">${escapeHtml(dish.desc)}</textarea>
-          </div>
-        `;
-        container.appendChild(itemDiv);
-      });
-    }
-
-    function updateDishField(index, field, value) {
-      if (field === "image" && value === "[Загружено с устройства]") return;
-      siteData.menu[index][field] = value;
-    }
-
-    function addNewDish() {
-      siteData.menu.unshift({
-        category: "shawarma",
-        title: "Новое блюдо",
-        desc: "Описание ингредиентов",
-        price: "300 ₽",
-        weight: "350 г",
-        image: ""
-      });
-      renderAdminDishes();
-    }
-
-    function deleteDish(index) {
-      if (confirm("Удалить это блюдо из меню?")) {
-        siteData.menu.splice(index, 1);
-        renderAdminDishes();
-      }
-    }
-
-    // Сжатие загружаемого с телефона фото в компактный base64
-    function handleImageUpload(event, index) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          const MAX_SIZE = 400;
-          let width = img.width;
-          let height = img.height;
-
-          if (width > height) {
-            if (width > MAX_SIZE) {
-              height *= MAX_SIZE / width;
-              width = MAX_SIZE;
-            }
-          } else {
-            if (height > MAX_SIZE) {
-              width *= MAX_SIZE / height;
-              height = MAX_SIZE;
-            }
-          }
-
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, width, height);
-
-          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
-          siteData.menu[index].image = compressedDataUrl;
-          renderAdminDishes();
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function collectFormData() {
-      siteData.title = document.getElementById("editTitle").value.trim() || "На углях";
-      siteData.subtitle = document.getElementById("editSubtitle").value.trim();
-      siteData.wifi = document.getElementById("editWifi").value.trim();
-      siteData.address = document.getElementById("editAddress").value.trim();
-      siteData.hours = document.getElementById("editHours").value.trim();
-      siteData.phone = document.getElementById("editPhone").value.trim();
-      siteData.routeUrl = document.getElementById("editRouteUrl").value.trim();
-      siteData.yandexReviewUrl = document.getElementById("editYandexUrl").value.trim();
-      siteData.twogisReviewUrl = document.getElementById("edit2gisUrl").value.trim();
-      siteData.telegramUrl = document.getElementById("editTelegram").value.trim();
-      siteData.whatsappUrl = document.getElementById("editWhatsapp").value.trim();
-      siteData.vkUrl = document.getElementById("editVk").value.trim();
-      const newPin = document.getElementById("editPin").value.trim();
-      if (newPin) siteData.pin = newPin;
-    }
-
-    function saveAdminChanges() {
-      collectFormData();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
-        renderPublicSite();
-        alert("Изменения сохранены!");
-      } catch (e) {
-        alert("Ошибка сохранения: возможно, загружено слишком много тяжелых фото.");
-      }
-    }
-
-    function resetToDefault() {
-      if (confirm("Точно сбросить все изменения и вернуться к исходному меню?")) {
-        localStorage.removeItem(STORAGE_KEY);
-        siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
-        populateAdminForm();
-        renderPublicSite();
-        alert("Настройки сброшены.");
-      }
-    }
-
-    // Генерация и скачивание готового index.html с зашитыми изменениями
-    function exportHtmlFile() {
-      collectFormData();
-      const docClone = document.documentElement.cloneNode(true);
-
-      // Закрываем модалку в экспортируемом файле
-      const modal = docClone.querySelector("#adminModal");
-      if (modal) modal.classList.remove("open");
-
-      // Зашиваем актуальный JSON в скрипт
-      const dataScript = docClone.querySelector("#siteDataScript");
-      if (dataScript) {
-        dataScript.textContent = `\n    const DEFAULT_SITE_DATA = ${JSON.stringify(siteData, null, 2)};\n  `;
-      }
-
-      const finalHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
-      const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "index.html";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    // Запуск
-    renderPublicSite();
-    if (window.location.hash === "#admin") {
-      openAdminModal();
-    }
-  </script>
-</body>
-</html>
+      height: 100%;
+      background: linear-gradient(145deg, #241c17, #141
